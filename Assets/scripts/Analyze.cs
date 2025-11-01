@@ -58,9 +58,10 @@ public class Analyze : MonoBehaviour
 
 
         byte[] bytes = snap.EncodeToPNG();
-        formData.Add(new MultipartFormFileSection("image",bytes, "F1_original.png", "image/png"));
+        formData.Add(new MultipartFormFileSection("image", bytes, "F1_original.png", "image/png"));
 
-        UnityWebRequest www = UnityWebRequest.Post("http://localhost:5000", formData);
+        // UnityWebRequest www = UnityWebRequest.Post("http://localhost:5000", formData);
+        UnityWebRequest www = UnityWebRequest.Post("http://192.168.0.29:5000", formData);
         
         yield return www.SendWebRequest();
         res = www;
